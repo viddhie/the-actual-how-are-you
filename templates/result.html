@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Your Result — The Actual How Are You ;){% endblock %}
+
+{% block body %}
+<div class="page-wrapper">
+
+  <div class="step-dots">
+    <div class="dot done"></div><div class="dot done"></div><div class="dot done"></div>
+    <div class="dot done"></div><div class="dot done"></div><div class="dot active"></div><div class="dot"></div>
+  </div>
+
+  <div class="card" style="text-align:center;">
+    <h2 class="section-title">The Seek Into {{ name }}✨😉</h2>
+    <p class="subtitle" style="margin-bottom:2rem;">
+      We Assumed You Pshychotically Based On Your Answers 😁
+    </p>
+
+    {% if classification == "No Condition" %}
+      {% set result_class = "result-no-condition" %}
+    {% elif classification == "Anxiety" %}
+      {% set result_class = "result-anxiety" %}
+    {% elif classification == "Depression" %}
+      {% set result_class = "result-depression" %}
+    {% elif classification == "Stress" %}
+      {% set result_class = "result-stress" %}
+    {% elif classification == "Anxiety+Depression" %}
+      {% set result_class = "result-combined" %}
+    {% else %}
+      {% set result_class = "result-no-condition" %}
+    {% endif %}
+
+    <div class="result-block {{ result_class }}">
+      <p>{{ result_statement }}</p>
+    </div>
+
+    <div style="text-align:left;">
+      <h3 style="font-family:'Josefin Sans',sans-serif;color:var(--brown-deep);font-size:1.05rem;margin-bottom:.5rem;">Supportive Suggestions</h3>
+      <ul class="suggestion-list">
+        {% for s in suggestions %}
+        <li>{{ s }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="divider"></div>
+
+    <a href="{{ url_for('ending') }}" class="btn btn-primary btn-full">
+      Close To The End🌟
+    </a>
+  </div>
+</div>
+{% endblock %}

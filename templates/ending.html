@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+{% block title %}The End — The Actual How Are You ;){% endblock %}
+
+{% block body %}
+<div class="page-wrapper">
+
+  <div class="step-dots">
+    <div class="dot done"></div><div class="dot done"></div><div class="dot done"></div>
+    <div class="dot done"></div><div class="dot done"></div><div class="dot done"></div><div class="dot done"></div>
+  </div>
+
+  <div class="card" style="text-align:center;">
+
+    <h2 class="section-title" style="margin-bottom:1.5rem;">
+      It Was Fun Knowing You {{ name }}👀😌!!
+    </h2>
+
+    <blockquote class="quote-block" style="text-align:left;">
+      {{ quote }}
+    </blockquote>
+
+    <div class="divider"></div>
+
+    <div style="margin-top:1.2rem;font-size:1.2rem;font-weight:700;color:var(--brown-mid);">
+      {% if gender == 'Female' %}
+        Take Care Gurll😊🤗
+      {% else %}
+        Take Care Dude😊🤗
+      {% endif %}
+    </div>
+
+    <div class="divider" style="margin-top:1.8rem;"></div>
+
+    <!-- Micro Mood Check-in -->
+    <p class="subtitle" style="margin-bottom:1.2rem; margin-top:.2rem;">one last thing — how are you feeling right now? 🌿</p>
+
+    <div class="mood-grid" id="moodGrid">
+      <button class="mood-btn" onclick="selectMood(this,'relieved')"><span class="mood-emoji">😮‍💨</span><span class="mood-label">relieved</span></button>
+      <button class="mood-btn" onclick="selectMood(this,'understood')"><span class="mood-emoji">🤍</span><span class="mood-label">understood</span></button>
+      <button class="mood-btn" onclick="selectMood(this,'sad')"><span class="mood-emoji">🌧️</span><span class="mood-label">a little sad</span></button>
+      <button class="mood-btn" onclick="selectMood(this,'hopeful')"><span class="mood-emoji">🌱</span><span class="mood-label">hopeful</span></button>
+      <button class="mood-btn" onclick="selectMood(this,'overwhelmed')"><span class="mood-emoji">🌊</span><span class="mood-label">overwhelmed</span></button>
+      <button class="mood-btn" onclick="selectMood(this,'calm')"><span class="mood-emoji">🍃</span><span class="mood-label">calm</span></button>
+      <button class="mood-btn" onclick="selectMood(this,'surprised')"><span class="mood-emoji">🤯</span><span class="mood-label">surprised</span></button>
+      <button class="mood-btn" onclick="selectMood(this,'grateful')"><span class="mood-emoji">✨</span><span class="mood-label">grateful</span></button>
+    </div>
+
+    <div id="moodResponse" style="display:none;margin-top:1.2rem;">
+      <div class="result-block result-no-condition" id="moodResponseBox">
+        <p id="moodResponseText" style="font-family:'Quicksand',sans-serif;font-size:.95rem;font-weight:600;line-height:1.65;margin:0;"></p>
+      </div>
+    </div>
+
+    <div class="divider" style="margin-top:1.4rem;"></div>
+
+    <!-- Surprise Card nudge text -->
+    <p class="subtitle" style="margin-top:1.4rem; margin-bottom:.6rem;">click here to get something so small yet adorable from us 🎁🤍</p>
+
+    <!-- Surprise Card Button -->
+    <div style="margin-top:0;">
+      <button class="btn btn-primary" id="surpriseBtn" onclick="revealCard()" style="width:100%;">
+        something just for you ✨😉
+      </button>
+    </div>
+
+    <!-- Flash Card hidden until clicked -->
+    <div id="flashCard" style="display:none; margin-top:1.4rem;">
+      <div class="surprise-card sc-{{ classification | lower | replace('+','') | replace(' ','-') | replace('no-condition','ok') }}" id="downloadCard">
+        <div class="sc-header">
+          <span class="sc-logo-text">The Actual How Are You ;)</span>
+          <span class="sc-tag">{{ classification }}</span>
+        </div>
+        <div class="sc-name">hey {{ name }} 🌸</div>
+        <div class="sc-message">{{ card_suggestion }}</div>
+        <div class="sc-footer">
+          {% if gender == 'Female' %}made just for you, gurl 🤍{% else %}made just for you, dude 🤍{% endif %}
+        </div>
+      </div>
+      <button class="btn btn-secondary" onclick="downloadCard()" style="margin-top:.9rem;width:100%;font-size:.9rem;">
+        save this card 👀💾
+      </button>
+    </div>
+
+    <div class="divider" style="margin-top:1.4rem;"></div>
+
+    <p class="disclaimer" style="margin-top:.8rem;">
+      This Is Just A Basic Mental Health Survey Kind Of Thing, If There's Anything Serious Please Consult A Mental Health Expert!!!
+    </p>
+
+  </div>
+</div>
+
+<script>
+function revealCard() {
+  var card = document.getElementById('flashCard');
+  var btn  = document.getElementById('surpriseBtn');
+  card.style.display = 'block';
+  card.style.animation = 'fadeUp .5s both';
+  btn.style.display = 'none';
+}
+
+function downloadCard() {
+  var el = document.getElementById('downloadCard');
+  function doCapture() {
+    html2canvas(el, { scale: 3, useCORS: true, backgroundColor: null, logging: false }).then(function(canvas) {
+      var link = document.createElement('a');
+      link.download = 'my-card-theactualhow.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    });
+  }
+  if (typeof html2canvas !== 'undefined') {
+    doCapture();
+  } else {
+    var s = document.createElement('script');
+    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
+    s.onload = doCapture;
+    document.head.appendChild(s);
+  }
+}
+
+var moodResponses = {
+  relieved:    "that exhale you just took? we felt it too 😮‍💨 clarity — even when the picture isn't perfect — is such a gift. you showed up for yourself today 🌿",
+  understood:  "being seen — even by a little website — matters more than we think 🤍 we really do see you. and we hope someone in your life sees you this clearly too 🌸",
+  sad:         "that's okay 🌧️ sometimes seeing yourself clearly brings a little sadness with it — and that's not bad. it means you're feeling. and feeling is where healing begins 💙",
+  hopeful:     "oh that warms us so much 🌱 hold onto that. hope is quiet but it's the thing that keeps pulling you forward — even on the hardest days 💛",
+  overwhelmed: "hey, breathe 🌊 you've taken in a lot today. you don't have to process everything right now — just one breath, one moment 💙",
+  calm:        "calm after something like this? that's beautiful 🍃 it means somewhere in you, you trust yourself — and that quiet confidence is worth protecting 🤍",
+  surprised:   "surprises aren't always bad 🤯 sometimes we don't fully see ourselves until something holds up a mirror. now you know — and knowing is where everything begins ✨",
+  grateful:    "that warmth you're feeling? let it stay a while ✨ gratitude after a check-in like this is a sign of a really open, beautiful heart 🌸"
+};
+
+function selectMood(btn, mood) {
+  document.querySelectorAll('.mood-btn').forEach(function(b) { b.classList.remove('mood-selected'); });
+  btn.classList.add('mood-selected');
+  var resp = document.getElementById('moodResponse');
+  document.getElementById('moodResponseText').textContent = moodResponses[mood] || "thank you for sharing 🌸";
+  resp.style.display = 'block';
+  resp.style.animation = 'fadeUp .4s both';
+}
+</script>
+{% endblock %}

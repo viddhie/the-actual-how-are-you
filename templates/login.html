@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+{% block title %}Tell Us About You — The Actual How Are You ;){% endblock %}
+
+{% block body %}
+<div class="page-wrapper">
+
+  <div class="step-dots">
+    <div class="dot active"></div>
+    <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+    <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+  </div>
+
+  <div class="card">
+
+    {% if error %}
+    <div class="error-msg">⚠️ {{ error }}</div>
+    {% endif %}
+
+    <p id="login-errmsg" style="display:none;color:var(--brown-mid);margin-bottom:.8rem;font-size:.93rem;font-weight:600;letter-spacing:.01em;"></p>
+
+    <form method="POST" action="{{ url_for('login') }}" id="loginForm">
+
+      <!-- STEP 1: Name -->
+      <div id="step-name">
+        <h2 class="section-title" style="margin-bottom:.4rem;">A Little About You</h2>
+        <p class="subtitle" style="margin-bottom:1.2rem;">personalising your session for YOU✨ with some questions!!!</p>
+        <label class="form-label" for="name">what's your name?? 🌸</label>
+        <input class="form-input" type="text" id="name" name="name" placeholder="name" autocomplete="off" />
+        <button class="q-btn" type="button" onclick="showAge()"
+               >
+          next →
+        </button>
+      </div>
+
+      <!-- STEP 2: Age -->
+      <div id="step-age" style="display:none;">
+        <label class="form-label" for="age">how old are you?? 🎂</label>
+        <input class="form-input" type="number" id="age" name="age" placeholder="age" min="5" />
+        <button class="q-btn" type="button" onclick="showGender()"
+               >
+          next →
+        </button>
+      </div>
+
+      <!-- STEP 3: Gender -->
+      <div id="step-gender" style="display:none;">
+        <label class="form-label" for="gender">your gender</label>
+        <select class="form-select" id="gender" name="gender">
+          <option value="" disabled selected>select…</option>
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+        </select>
+        <button class="q-btn" type="button" onclick="submitForm()"
+               >
+          go more into you!!
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>
+
+<script>
+// ── Non-repeating warm warning pool ──
+var _lWarnPools = {
+  name: [
+    "hey!! 🥺 we really wanna know your name — go fill it in?",
+    "psst!! 🤫 your name is still empty up there!",
+    "aye!! 👀 we need your name to personalise this for you!",
+    "oops!! 😅 you forgot to enter your name — we promise it's safe with us!",
+    "nooo don't skip your name!! 🌸 it's how we make this feel like yours",
+  ],
+  age: [
+    "hey!! 🥺 pop your age in there — we need it to understand you better!",
+    "oops!! 😅 age is still empty — just a number, we promise!",
+    "aye!! 👀 fill in your age yeah? it helps us personalise things for you!",
+    "psst!! 🤫 your age field is empty — go fill it in?",
+    "we need your age!! 🌸 it's just between us, no judgment here!",
+  ],
+  ageMin: [
+    "hmm!! 🤔 you're quite young — minimum age is 5 okay?",
+    "hey!! 🥺 minimum age is 5 — make sure that's right?",
+    "oop!! 😅 we need you to be at least 5 — double check that?",
+  ],
+  gender: [
+    "hey!! 🥺 pick your gender from the list — it helps us personalise!",
+    "oops!! 😅 gender isn't selected yet — choose one and we're good to go!",
+    "psst!! 🌸 almost there — just pick your gender and we'll continue!",
+    "aye!! 👀 one more thing — select your gender from the dropdown!",
+  ],
+};
+var _lWarnUsed = {};
+function _loginWarn(type) {
+  if (!_lWarnUsed[type]) _lWarnUsed[type] = [];
+  var pool = _lWarnPools[type];
+  var used = _lWarnUsed[type];
+  if (used.length >= pool.length) { _lWarnUsed[type] = []; used = []; }
+  var avail = pool.filter(function(w){ return used.indexOf(w) === -1; });
+  var msg = avail[Math.floor(Math.random() * avail.length)];
+  _lWarnUsed[type].push(msg);
+  var el = document.getElementById('login-errmsg');
+  el.textContent = msg;
+  el.style.display = 'block';
+}
+
+function showAge() {
+  var name = document.getElementById('name').value.trim();
+  if (name === '') { _loginWarn('name'); return; }
+  document.getElementById('login-errmsg').style.display = 'none';
+  document.getElementById('step-name').style.display = 'none';
+  document.getElementById('step-age').style.display  = 'block';
+  document.getElementById('age').focus();
+}
+function showGender() {
+  var age = document.getElementById('age').value.trim();
+  var num = parseInt(age);
+  if (age === '' || isNaN(num)) { _loginWarn('age'); return; }
+  if (num < 5) { _loginWarn('ageMin'); return; }
+  document.getElementById('login-errmsg').style.display = 'none';
+  document.getElementById('step-age').style.display   = 'none';
+  document.getElementById('step-gender').style.display = 'block';
+  document.getElementById('gender').focus();
+}
+function submitForm() {
+  var gender = document.getElementById('gender').value;
+  if (!gender) { _loginWarn('gender'); return; }
+  document.getElementById('login-errmsg').style.display = 'none';
+  document.getElementById('loginForm').submit();
+}
+</script>
+{% endblock %}

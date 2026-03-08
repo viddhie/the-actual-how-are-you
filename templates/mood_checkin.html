@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+{% block title %}How Are You Feeling? — The Actual How Are You ;){% endblock %}
+
+{% block body %}
+<div class="page-wrapper">
+
+  <div class="step-dots">
+    <div class="dot done"></div><div class="dot done"></div><div class="dot done"></div>
+    <div class="dot done"></div><div class="dot done"></div><div class="dot done"></div><div class="dot active"></div><div class="dot"></div>
+  </div>
+
+  <div class="card" style="text-align:center;">
+
+    <h2 class="section-title" style="margin-bottom:.4rem;">how are you feeling right now {{ name }}?😌</h2>
+    <p class="subtitle" style="margin-bottom:2rem;">after seeing your results — what's going on inside? 🌿</p>
+
+    <div class="mood-grid" id="moodGrid">
+
+      <button class="mood-btn" onclick="selectMood(this, 'relieved')" data-mood="relieved">
+        <span class="mood-emoji">😮‍💨</span>
+        <span class="mood-label">relieved</span>
+      </button>
+
+      <button class="mood-btn" onclick="selectMood(this, 'understood')" data-mood="understood">
+        <span class="mood-emoji">🤍</span>
+        <span class="mood-label">understood</span>
+      </button>
+
+      <button class="mood-btn" onclick="selectMood(this, 'sad')" data-mood="sad">
+        <span class="mood-emoji">🌧️</span>
+        <span class="mood-label">a little sad</span>
+      </button>
+
+      <button class="mood-btn" onclick="selectMood(this, 'hopeful')" data-mood="hopeful">
+        <span class="mood-emoji">🌱</span>
+        <span class="mood-label">hopeful</span>
+      </button>
+
+      <button class="mood-btn" onclick="selectMood(this, 'overwhelmed')" data-mood="overwhelmed">
+        <span class="mood-emoji">🌊</span>
+        <span class="mood-label">overwhelmed</span>
+      </button>
+
+      <button class="mood-btn" onclick="selectMood(this, 'calm')" data-mood="calm">
+        <span class="mood-emoji">🍃</span>
+        <span class="mood-label">calm</span>
+      </button>
+
+      <button class="mood-btn" onclick="selectMood(this, 'surprised')" data-mood="surprised">
+        <span class="mood-emoji">🤯</span>
+        <span class="mood-label">surprised</span>
+      </button>
+
+      <button class="mood-btn" onclick="selectMood(this, 'grateful')" data-mood="grateful">
+        <span class="mood-emoji">✨</span>
+        <span class="mood-label">grateful</span>
+      </button>
+
+    </div>
+
+    <!-- Response message shown after selection -->
+    <div id="moodResponse" style="display:none; margin-top:1.6rem;">
+      <div class="result-block" id="moodResponseBox" style="margin-bottom:1.2rem;">
+        <p id="moodResponseText" style="font-family:'Quicksand',sans-serif; font-size:1rem; font-weight:600; line-height:1.6;"></p>
+      </div>
+      <a href="{{ url_for('ending') }}" class="btn btn-primary btn-full" style="margin-top:.5rem;">
+        let's wrap this up 🌸
+      </a>
+    </div>
+
+    <!-- Skip link before selection -->
+    <div id="skipLink" style="margin-top:1.6rem;">
+      <a href="{{ url_for('ending') }}" class="btn btn-secondary" style="font-size:.88rem; padding:.45rem 1.2rem;">
+        skip for now →
+      </a>
+    </div>
+
+  </div>
+</div>
+
+<script>
+var moodResponses = {
+  relieved: "that exhale you just took? we felt it too 😮‍💨 it's good to have some clarity, even when the picture isn't perfect. you came, you looked, you're still here — that's everything 🌿",
+  understood: "being understood — even by a little website — is one of the most human needs there is 🤍 we see you. we really do. and we hope someone in your life sees you this clearly too 🌸",
+  sad: "that's okay 🌧️ sometimes seeing things clearly brings a little sadness with it — and that's not a bad thing. it means you're feeling. and feeling is the first step to healing 💙",
+  hopeful: "oh that makes us so happy to hear 🌱 hold onto that feeling — hope is quiet but it's powerful. it's the tiny thing that pulls you forward even on the hardest days 💛",
+  overwhelmed: "hey, breathe 🌊 you've taken in a lot today and your feelings about it are completely valid. you don't have to process everything right now — just one breath, one moment at a time 💙",
+  calm: "calm after a check-in like this? that's actually really beautiful 🍃 it means somewhere inside you, you trust yourself and the process — and that kind of quiet confidence is worth holding onto 🤍",
+  surprised: "surprises aren't always bad 🤯 sometimes we don't fully see ourselves until something holds up a mirror — we're glad you looked. now you know, and knowing is where change begins ✨",
+  grateful: "that warmth you're feeling? let it stay a while ✨ gratitude after something like this is a sign of a really open heart — and an open heart is one that heals well 🌸"
+};
+
+var moodColors = {
+  relieved:    'result-no-condition',
+  understood:  'result-no-condition',
+  sad:         'result-depression',
+  hopeful:     'result-no-condition',
+  overwhelmed: 'result-anxiety',
+  calm:        'result-no-condition',
+  surprised:   'result-stress',
+  grateful:    'result-no-condition',
+};
+
+function selectMood(btn, mood) {
+  // Deselect all
+  document.querySelectorAll('.mood-btn').forEach(function(b) {
+    b.classList.remove('mood-selected');
+  });
+
+  // Select this one
+  btn.classList.add('mood-selected');
+
+  // Show response
+  var box  = document.getElementById('moodResponseBox');
+  var text = document.getElementById('moodResponseText');
+  var resp = document.getElementById('moodResponse');
+  var skip = document.getElementById('skipLink');
+
+  text.textContent = moodResponses[mood] || "thank you for sharing how you feel 🌸";
+  box.className = 'result-block ' + (moodColors[mood] || 'result-no-condition');
+  text.style.fontFamily = "'Quicksand', sans-serif";
+  text.style.fontSize   = "1rem";
+  text.style.fontWeight = "600";
+  text.style.lineHeight = "1.65";
+
+  resp.style.display = 'block';
+  resp.style.animation = 'fadeUp .4s both';
+  skip.style.display = 'none';
+}
+</script>
+{% endblock %}

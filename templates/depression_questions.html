@@ -1,0 +1,243 @@
+{% extends "base.html" %}
+{% block title %}Depression — The Actual How Are You ;){% endblock %}
+
+{% block body %}
+<div class="page-wrapper">
+  <div class="progress-bar-outer">
+    <div class="progress-label"><span>Step 5 of 7</span><span>Mood & Depression</span></div>
+    <div class="progress-track"><div class="progress-fill" style="width:70%"></div></div>
+  </div>
+  <div class="step-dots">
+    <div class="dot done"></div><div class="dot done"></div><div class="dot done"></div>
+    <div class="dot done"></div><div class="dot active"></div><div class="dot"></div><div class="dot"></div>
+  </div>
+
+  <div class="card">
+
+    <p id="errmsg" style="display:none;color:var(--brown-mid);margin-bottom:.8rem;font-size:.93rem;font-weight:600;letter-spacing:.01em;"></p>
+
+    <form method="POST" action="{{ url_for('depression_questions') }}" id="myform">
+
+      <!-- Q1 — heading shown here only -->
+      <div id="dq1" style="animation:fadeUp .4s both;">
+        <h2 class="section-title" style="margin-bottom:.4rem;">Do You Have Depression?🤔</h2>
+        <p class="q-subheading">let's see if you've been carrying a heavy mood 🌙</p>
+        <p class="question-text" style="font-weight:600;">1. How often have you lost interest or pleasure in activities you usually enjoy? <span style="color:var(--brown-mid);font-size:.8rem;">(0–9)</span></p>
+        <input type="number" name="q1" id="q1" min="0" max="9" placeholder="how often?"
+               style="padding:.45rem .8rem;border:1.5px solid rgba(166,124,100,.3);border-radius:8px;font-size:.95rem;font-weight:600;width:200px;outline:none;" />
+        <br>
+        <button class="q-btn" type="button" onclick="nextQ(1)"
+               >
+          go ahead!!!
+        </button>
+      </div>
+
+      <!-- Q2 -->
+      <div id="dq2" style="display:none;">
+        <p class="question-text" style="font-weight:600;">2. How often do you feel sad, empty, or hopeless? <span style="color:var(--brown-mid);font-size:.8rem;">(0–9)</span></p>
+        <input type="number" name="q2" id="q2" min="0" max="9" placeholder="how often?"
+               style="padding:.45rem .8rem;border:1.5px solid rgba(166,124,100,.3);border-radius:8px;font-size:.95rem;font-weight:600;width:200px;outline:none;" />
+        <br>
+        <button class="q-btn" type="button" onclick="nextQ(2)"
+               >
+          go ahead!!!
+        </button>
+      </div>
+
+      <!-- Q3 -->
+      <div id="dq3" style="display:none;">
+        <p class="question-text" style="font-weight:600;">3. How often do you have trouble sleeping, sleeping too much, or waking up tired? <span style="color:var(--brown-mid);font-size:.8rem;">(0–9)</span></p>
+        <input type="number" name="q3" id="q3" min="0" max="9" placeholder="how often?"
+               style="padding:.45rem .8rem;border:1.5px solid rgba(166,124,100,.3);border-radius:8px;font-size:.95rem;font-weight:600;width:200px;outline:none;" />
+        <br>
+        <button class="q-btn" type="button" onclick="nextQ(3)"
+               >
+          go ahead!!!
+        </button>
+      </div>
+
+      <!-- Q4 -->
+      <div id="dq4" style="display:none;">
+        <p class="question-text" style="font-weight:600;">4. How often do you feel tired or lack energy to do daily tasks? <span style="color:var(--brown-mid);font-size:.8rem;">(0–9)</span></p>
+        <input type="number" name="q4" id="q4" min="0" max="9" placeholder="how often?"
+               style="padding:.45rem .8rem;border:1.5px solid rgba(166,124,100,.3);border-radius:8px;font-size:.95rem;font-weight:600;width:200px;outline:none;" />
+        <br>
+        <button class="q-btn" type="button" onclick="nextQ(4)"
+               >
+          go ahead!!!
+        </button>
+      </div>
+
+      <!-- Q5 -->
+      <div id="dq5" style="display:none;">
+        <p class="question-text" style="font-weight:600;">5. How often do you experience changes in appetite (eating too much or too little)? <span style="color:var(--brown-mid);font-size:.8rem;">(0–9)</span></p>
+        <input type="number" name="q5" id="q5" min="0" max="9" placeholder="how often?"
+               style="padding:.45rem .8rem;border:1.5px solid rgba(166,124,100,.3);border-radius:8px;font-size:.95rem;font-weight:600;width:200px;outline:none;" />
+        <br>
+        <button class="q-btn" type="button" onclick="nextQ(5)"
+               >
+          go ahead!!!
+        </button>
+      </div>
+
+      <!-- Q6 -->
+      <div id="dq6" style="display:none;">
+        <p class="question-text" style="font-weight:600;">6. How often do you feel bad about yourself or feel like you have failed? <span style="color:var(--brown-mid);font-size:.8rem;">(0–9)</span></p>
+        <input type="number" name="q6" id="q6" min="0" max="9" placeholder="how often?"
+               style="padding:.45rem .8rem;border:1.5px solid rgba(166,124,100,.3);border-radius:8px;font-size:.95rem;font-weight:600;width:200px;outline:none;" />
+        <br>
+        <button class="q-btn" type="button" onclick="nextQ(6)"
+               >
+          go ahead!!!
+        </button>
+      </div>
+
+      <!-- Q7 -->
+      <div id="dq7" style="display:none;">
+        <p class="question-text" style="font-weight:600;">7. How often do you find it difficult to concentrate on things like studying, reading, or watching something? <span style="color:var(--brown-mid);font-size:.8rem;">(0–9)</span></p>
+        <input type="number" name="q7" id="q7" min="0" max="9" placeholder="how often?"
+               style="padding:.45rem .8rem;border:1.5px solid rgba(166,124,100,.3);border-radius:8px;font-size:.95rem;font-weight:600;width:200px;outline:none;" />
+        <br>
+        <button class="q-btn" type="button" onclick="nextQ(7)"
+               >
+          go ahead!!!
+        </button>
+      </div>
+
+      <!-- Q8 -->
+      <div id="dq8" style="display:none;">
+        <p class="question-text" style="font-weight:600;">8. How often do you feel slowed down or unusually restless compared to normal? <span style="color:var(--brown-mid);font-size:.8rem;">(0–9)</span></p>
+        <input type="number" name="q8" id="q8" min="0" max="9" placeholder="how often?"
+               style="padding:.45rem .8rem;border:1.5px solid rgba(166,124,100,.3);border-radius:8px;font-size:.95rem;font-weight:600;width:200px;outline:none;" />
+        <br>
+        <button class="q-btn" type="button" onclick="nextQ(8)"
+               >
+          go ahead!!!
+        </button>
+      </div>
+
+      <!-- Q9 -->
+      <div id="dq9" style="display:none;">
+        <p class="question-text" style="font-weight:600;">9. How often do you feel that life feels meaningless or that things may not improve? <span style="color:var(--brown-mid);font-size:.8rem;">(0–9)</span></p>
+        <input type="number" name="q9" id="q9" min="0" max="9" placeholder="how often?"
+               style="padding:.45rem .8rem;border:1.5px solid rgba(166,124,100,.3);border-radius:8px;font-size:.95rem;font-weight:600;width:200px;outline:none;" />
+        <br>
+        <button class="q-btn" type="button" onclick="submitAll()"
+               >
+          go ahead!!!
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>
+
+<script>
+function nextQ(num) {
+  var val = document.getElementById('q' + num).value.trim();
+  var n = Number(val);
+  if (val === '' || isNaN(n)) {
+    _showWarning();
+    return;
+  }
+  if (n < 0 || n > 9) {
+    _showRangeWarning();
+    return;
+  }
+  document.getElementById('errmsg').style.display = 'none';
+  document.getElementById('dq' + num).style.display = 'none';
+  var next = num + 1;
+  var el = document.getElementById('dq' + next);
+  el.style.display = 'block';
+  el.style.animation = 'fadeUp .4s both';
+  document.getElementById('q' + next).focus();
+}
+
+function submitAll() {
+  var val = document.getElementById('q9').value.trim();
+  var n = Number(val);
+  if (val === '' || isNaN(n)) {
+    _showWarning();
+    return;
+  }
+  if (n < 0 || n > 9) {
+    _showRangeWarning();
+    return;
+  }
+  document.getElementById('errmsg').style.display = 'none';
+  document.getElementById('myform').submit();
+}
+
+// ── Non-repeating warning messages ──
+var _warnPool = [
+  "oops!! you left an answer blank 🙈 we really wanna know — go fill it in yeah?",
+  "hey hey!! 👀 don't skip that one — we need your honest answer there!",
+  "psst!! 🤫 you forgot something — there's still an answer missing up there",
+  "nooo don't leave it empty!! 🥺 we genuinely wanna know how you feel",
+  "aye!! you're in a rush aren't you 😄 slow down a lil and fill in your answer!",
+  "hold on!! 😅 one answer is still empty — we promise it won't take long",
+  "hey we noticed you left one blank 🌸 just fill it in when you're ready yeah?",
+  "wait wait wait!! 🫣 you skipped an answer — go back and tell us!",
+  "nope!! 😤 not letting you go ahead without filling that in first okay?",
+  "c'mon!! 🌊 one little answer — you got this, just fill it in!",
+];
+var _warnUsed = [];
+function _getWarning() {
+  if (_warnUsed.length >= _warnPool.length) _warnUsed = [];
+  var available = _warnPool.filter(function(w) { return _warnUsed.indexOf(w) === -1; });
+  var msg = available[Math.floor(Math.random() * available.length)];
+  _warnUsed.push(msg);
+  return msg;
+}
+function _showWarning() {
+  var el = document.getElementById('errmsg');
+  if (el) { el.textContent = _getWarning(); el.style.display = 'block'; }
+}
+
+// ── Non-repeating warning messages ──
+var _warnPool = [
+  "oops!! you left an answer blank 🙈 we really wanna know — go fill it in yeah?",
+  "hey hey!! 👀 don't skip that one — we need your honest answer there!",
+  "psst!! 🤫 you forgot something — there's still an answer missing up there",
+  "nooo don't leave it empty!! 🥺 we genuinely wanna know how you feel",
+  "aye!! you're in a rush aren't you 😄 slow down a lil and fill in your answer!",
+  "hold on!! 😅 one answer is still empty — we promise it won't take long",
+  "hey we noticed you left one blank 🌸 just fill it in when you're ready yeah?",
+  "wait wait wait!! 🫣 you skipped an answer — go back and tell us!",
+  "nope!! 😤 not letting you go ahead without filling that in first okay?",
+  "c'mon!! 🌊 one little answer — you got this, just fill it in!",
+];
+var _warnUsed = [];
+function _getWarning() {
+  if (_warnUsed.length >= _warnPool.length) _warnUsed = [];
+  var available = _warnPool.filter(function(w) { return _warnUsed.indexOf(w) === -1; });
+  var msg = available[Math.floor(Math.random() * available.length)];
+  _warnUsed.push(msg);
+  return msg;
+}
+function _showWarning() {
+  var el = document.getElementById('errmsg');
+  if (el) { el.textContent = _getWarning(); el.style.display = 'block'; }
+}
+
+// ── Out-of-range warning pool ──
+var _rangeWarnPool = [
+  "hey!! 🙈 that number's a bit off — we need something between 0 and 9 yeah?",
+  "oops!! 😅 that's outside the range — keep it between 0 and 9 for us!",
+  "aye!! 👀 0 to 9 only — go adjust that answer a lil?",
+  "hmm!! 🤔 that number doesn't fit — try something between 0 and 9!",
+  "hey hey!! 🌸 the answer should be between 0 and 9 — not too high, not too low!",
+  "nooo!! 🥺 that's out of range — a number from 0 to 9 is what we need!",
+  "wait!! 😌 check that answer — it needs to be between 0 and 9 okay?",
+];
+var _rangeWarnUsed = [];
+function _showRangeWarning() {
+  if (_rangeWarnUsed.length >= _rangeWarnPool.length) _rangeWarnUsed = [];
+  var avail = _rangeWarnPool.filter(function(w){ return _rangeWarnUsed.indexOf(w) === -1; });
+  var msg = avail[Math.floor(Math.random() * avail.length)];
+  _rangeWarnUsed.push(msg);
+  var el = document.getElementById('errmsg');
+  if (el) { el.textContent = msg; el.style.display = 'block'; }
+}
+</script>
+{% endblock %}

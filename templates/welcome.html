@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Welcome — The Actual How Are You ;){% endblock %}
+
+{% block body %}
+<div class="page-wrapper">
+  <div class="card" style="text-align:center; max-width:600px;">
+
+    <img src="{{ url_for('static', filename='logo.png') }}" alt="The Actual How Are You" class="site-logo" />
+
+    <h1 class="display-title">
+      The Actual<br>How Are You&nbsp;;)
+    </h1>
+
+    <p class="subtitle">
+      things you don't notice in yourself but WE WILL MAKE YOU see YOU✨ precisely
+    </p>
+
+    <div class="divider"></div>
+
+    <div style="margin-bottom:2rem;">
+      <div class="feature-row">
+        <span style="font-size:1.3rem;">📋</span>
+        <span style="font-size:.93rem;font-weight:600;color:var(--text-mid);">we'll ask you about your feelings!!</span>
+      </div>
+      <div class="feature-row">
+        <span style="font-size:1.3rem;">🤍</span>
+        <span style="font-size:.93rem;font-weight:600;color:var(--text-mid);">we'll try helping you to become 'best version of yourselves :) 🤍' with our suggestions!!</span>
+      </div>
+    </div>
+
+    <a href="{{ url_for('login') }}" class="btn btn-primary btn-full">
+      go for itt!! 💥
+    </a>
+
+    <p class="disclaimer">
+      this is just a basic mental health survey kind of thing, if there's anything serious you should consult a mental health expert!!!
+    </p>
+  </div>
+</div>
+{% endblock %}

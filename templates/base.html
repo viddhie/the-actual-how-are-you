@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="The Actual How Are You — Mental health self-reflection questionnaire" />
+  <title>{% block title %}The Actual How Are You ;){% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}" />
+  <link rel="shortcut icon" type="image/x-icon" href="{{ url_for('static', filename='favicon.ico') }}" />
+  {% block head %}{% endblock %}
+</head>
+<body>
+
+  <!-- ── Splash / Loading Screen ── -->
+  <div id="splash-screen">
+    <div id="splash-inner">
+      <img src="{{ url_for('static', filename='loader.png') }}" alt="loading" id="splash-brain" />
+      <p id="splash-text">The Actual How Are You ;)</p>
+    </div>
+  </div>
+
+  {% block body %}{% endblock %}
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  {% block scripts %}{% endblock %}
+
+  <script>
+  /* ── Spring-back after scrunch — fires on every button everywhere ── */
+  function springBack(btn) {
+    // After mouseup, spring back with overshoot bounce
+    btn.style.transition = 'transform .25s cubic-bezier(.34,1.56,.64,1), box-shadow .25s ease, border-radius .25s ease, filter .25s ease';
+    btn.style.transform  = 'scale(1)';
+    btn.style.boxShadow  = '';
+    btn.style.borderRadius = '';
+    btn.style.filter     = '';
+    setTimeout(function() {
+      btn.style.transition = '';
+      btn.style.transform  = '';
+    }, 280);
+  }
+
+  document.addEventListener('mouseup', function(e) {
+    var btn = e.target.closest('button, .q-btn, a.btn, input[type="submit"]');
+    if (btn) springBack(btn);
+  });
+
+  document.addEventListener('touchend', function(e) {
+    var btn = e.target.closest('button, .q-btn, a.btn, input[type="submit"]');
+    if (btn) springBack(btn);
+  }, { passive: true });
+
+  /* Splash screen */
+  window.addEventListener('load', function() {
+    var splash = document.getElementById('splash-screen');
+    setTimeout(function() {
+      splash.classList.add('splash-hide');
+      setTimeout(function() { splash.style.display = 'none'; }, 400);
+    }, 1100);
+  });
+
+  /* Show splash on every page navigation */
+  document.addEventListener('click', function(e) {
+    var link = e.target.closest('a');
+    if (link && link.href && !link.href.includes('#') && link.hostname === location.hostname) {
+      var splash = document.getElementById('splash-screen');
+      splash.style.display = 'flex';
+      splash.classList.remove('splash-hide');
+    }
+  });
+  </script>
+</body>
+</html>
